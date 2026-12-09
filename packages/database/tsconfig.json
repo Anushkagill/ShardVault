@@ -1,4 +1,9 @@
 {
+  // The workspace's typecheck script runs tsc with this config. ../../ goes
+  // up past database/ and packages/ to reach the shared settings at the root.
   "extends": "../../tsconfig.base.json",
+  // The patterns include nested .ts files under src and test. Type checking
+  // covers both the command and its test code. The script's --noEmit flag
+  // suppresses writing JavaScript.
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }

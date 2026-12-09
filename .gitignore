@@ -1,0 +1,31 @@
+# Local build, dependency, and test output can be regenerated after checkout.
+node_modules/
+dist/
+coverage/
+# TypeScript may save incremental build metadata in a .tsbuildinfo file.
+# Logs are local output and can also contain diagnostic details.
+*.tsbuildinfo
+*.log
+
+# A pattern without a directory prefix applies at any depth. Ignore .env and
+# variants such as .env.local. The later ! rule makes the safe template eligible
+# to track. Ignore rules apply to files Git has yet to track.
+.env
+.env.*
+!.env.example
+.env.example
+architecture.md
+design.md
+memory.md
+phase.md
+prd.md
+rule.md
+README.md
+# Common certificate and private key extensions. Keep separately named secrets
+# out of the staging area as well.
+*.pem
+*.key
+
+# File-management metadata created by macOS Finder and Windows Explorer.
+.DS_Store
+Thumbs.db

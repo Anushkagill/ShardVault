@@ -1,12 +1,27 @@
 {
+  // Workspace configs inherit these shared rules through extends.
   "compilerOptions": {
+    // Set the JavaScript language level for emitted code. Node 24 can run ES2022.
     "target": "ES2022",
+    // Model Node's module formats and import lookup rules. In the database
+    // package, "type": "module" selects ES modules. NodeNext lets TypeScript
+    // check a source import of "./connection.js" against connection.ts.
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    // Enable a family of safety checks, including checks for undefined values
+    // and parameters that would otherwise silently have the any type.
     "strict": true,
+    // An index may have no element. For example, rows[0] may be undefined if a
+    // database query returns an empty array.
     "noUncheckedIndexedAccess": true,
+    // Catch spelling differences such as Connection versus connection that
+    // might work on Windows but fail on a case-sensitive filesystem.
     "forceConsistentCasingInFileNames": true,
+    // Preserve ordinary module syntax in the emitted JavaScript. Use import
+    // type for a declaration that the compiler can remove during emission.
     "verbatimModuleSyntax": true,
+    // Include Node's ambient declarations, such as the global process object,
+    // from @types/node. Node supplies the running implementation.
     "types": ["node"]
   }
 }

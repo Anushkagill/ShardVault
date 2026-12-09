@@ -1,8 +1,13 @@
 {
+  // The workspace build inherits the same compiler rules as typecheck.
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    // The output mirrors paths relative to src inside dist. For example,
+    // src/check.ts becomes dist/check.js, the entry point used by db:check.
     "rootDir": "src",
     "outDir": "dist"
   },
+  // This include list replaces the parent list, so the command build emits
+  // the files under src. Vitest handles execution of the test sources.
   "include": ["src/**/*.ts"]
 }
