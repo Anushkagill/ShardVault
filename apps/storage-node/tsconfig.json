@@ -1,0 +1,8 @@
+{
+  // Common compiler rules, with both this service and its tests checked.
+  // Yahan test files bhi check hote hain.
+  "extends": "../../tsconfig.base.json",
+  // Check source and tests together. A test fixture with a wrong field should fail type checking
+  // too.
+  "include": ["src/**/*.ts", "test/**/*.ts"]
+}

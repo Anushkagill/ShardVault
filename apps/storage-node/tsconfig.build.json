@@ -1,0 +1,13 @@
+{
+  // Keep the same settings as typecheck and emit just the runnable service.
+  // src se dist banega. Tests Vitest mein alag se chalenge.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Read paths relative to src and write them to dist. For example, src/index.ts becomes
+    // dist/index.js.
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  // Only runtime source is emitted. Vitest runs tests separately.
+  "include": ["src/**/*.ts"]
+}

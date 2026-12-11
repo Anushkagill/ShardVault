@@ -1,13 +1,14 @@
 {
-  // The workspace build inherits the same compiler rules as typecheck.
+  // Inherit the same compiler rules as typecheck. Dono commands same rules use karte hain.
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    // The output mirrors paths relative to src inside dist. For example,
-    // src/check.ts becomes dist/check.js, the entry point used by db:check.
+    // Source files become JavaScript in dist. Declarations let the Coordinator
+    // see what the database exports while TypeScript checks its calls.
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    // Emit declarations that describe database exports to consuming TypeScript workspaces.
+    "declaration": true
   },
-  // This include list replaces the parent list, so the command build emits
-  // the files under src. Vitest handles execution of the test sources.
+  // Build the database API and CLI source. Tests use the separate workspace checking config.
   "include": ["src/**/*.ts"]
 }

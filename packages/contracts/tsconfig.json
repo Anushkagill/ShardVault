@@ -1,0 +1,13 @@
+{
+  // Shared messages compile first, so both services can import the same types.
+  // Ek hi definition hai, isliye request aur response fields match karte hain.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Build the shared source to dist and write .d.ts declarations so the services can check their
+    // imports.
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true
+  },
+  "include": ["src/**/*.ts"]
+}

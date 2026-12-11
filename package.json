@@ -11,12 +11,18 @@
     "npm": ">=11 <12"
   },
   "scripts": {
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:libs": "npm run build -w @shardvault/contracts && npm run build -w @shardvault/database",
+    "typecheck": "npm run build:libs && npm run typecheck --workspaces --if-present",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest run",
-    "build": "npm run build --workspaces --if-present",
+    "test": "npm run build:libs && vitest run --exclude \"**/*.integration.test.ts\" --exclude \"**/*.e2e.test.ts\"",
+    "build": "npm run build:libs && npm run build -w @shardvault/storage-node && npm run build -w @shardvault/coordinator",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
-    "db:check": "npm run build --workspace @shardvault/database && node --env-file-if-exists=.env packages/database/dist/check.js"
+    "db:check": "npm run build -w @shardvault/database && node --env-file-if-exists=.env packages/database/dist/check.js",
+    "db:migrate": "npm run build -w @shardvault/database && node --env-file-if-exists=.env packages/database/dist/migrate.js",
+    "start:storage-node": "node --env-file-if-exists=.env apps/storage-node/dist/index.js",
+    "start:coordinator": "node --env-file-if-exists=.env apps/coordinator/dist/index.js",
+    "storage:prune": "node --env-file-if-exists=.env apps/coordinator/dist/prune-upload.js",
+    "test:integration": "npm run build && node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --no-file-parallelism packages/database/test/storage-metadata.integration.test.ts apps/coordinator/test/storage.e2e.test.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
